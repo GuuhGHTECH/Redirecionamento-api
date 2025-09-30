@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Livre OAuth Redirector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #009ee3 0%, #00c4b3 100%);
+        }
+        .btn-primary {
+            background-color: #009ee3;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #007bb5;
+            transform: translateY(-2px);
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 158, 227, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 158, 227, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 158, 227, 0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="gradient-bg py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="mx-auto h-24 w-24 bg-white rounded-full flex items-center justify-center mb-6 pulse">
+                <i data-feather="lock" class="text-blue-500 w-12 h-12"></i>
+            </div>
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">
+                Mercado Livre OAuth
+            </h1>
+            <p class="mt-3 max-w-md mx-auto text-lg text-blue-100 sm:text-xl md:mt-5 md:max-w-3xl">
+                URL segura para redirecionamento OAuth do Mercado Livre
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 bg-blue-100 p-3 rounded-lg">
+                        <i data-feather="key" class="text-blue-500 w-6 h-6"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-medium text-gray-900">Endpoint de Autorização</h3>
+                        <div class="mt-2 text-sm text-gray-600">
+                            <p>Esta URL receberá o código de autorização do Mercado Livre via OAuth 2.0.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex">
+                            <span class="inline-flex items-center px-3 rounded-l-md bg-gray-200 text-gray-700 text-sm">
+                                HTTPS
+                            </span>
+                            <input type="text" readonly class="flex-1 min-w-0 block w-full px-3 py-2 rounded-none rounded-r-md text-gray-900 border-gray-300" value="https://api.seudominio.com/oauth/meli/callback">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-green-100 p-2 rounded-full">
+                                <i data-feather="check-circle" class="text-green-500 w-5 h-5"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-sm font-medium text-gray-900">Segurança</h4>
+                            </div>
+                        </div>
+                        <div class="mt-2 text-sm text-gray-600">
+                            <p>Certificado SSL válido e protocolo HTTPS garantem a segurança dos dados.</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-purple-100 p-2 rounded-full">
+                                <i data-feather="refresh-cw" class="text-purple-500 w-5 h-5"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-sm font-medium text-gray-900">Redirecionamento</h4>
+                            </div>
+                        </div>
+                        <div class="mt-2 text-sm text-gray-600">
+                            <p>Processa o código de autorização e redireciona para sua aplicação.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-lg font-medium text-gray-900">Como configurar</h3>
+                    <div class="mt-4 space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <span class="flex items-center justify-center h-6 w-6 rounded-full bg-blue-500 text-white text-sm font-medium">1</span>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-700">Adicione esta URL nas configurações do seu app no <a href="https://developers.mercadolivre.com.br/" class="text-blue-500 hover:text-blue-700">Mercado Livre Developers</a></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <span class="flex items-center justify-center h-6 w-6 rounded-full bg-blue-500 text-white text-sm font-medium">2</span>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-700">Implemente o endpoint para receber o parâmetro <code class="bg-gray-100 px-1 py-0.5 rounded">code</code> e trocá-lo por um access token</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <span class="flex items-center justify-center h-6 w-6 rounded-full bg-blue-500 text-white text-sm font-medium">3</span>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-700">Use o token para acessar a API do Mercado Livre em nome do usuário</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <button class="btn-primary inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white shadow-sm">
+                        <i data-feather="code" class="mr-2 w-5 h-5"></i>
+                        Ver Documentação da API
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+                <div class="space-y-8 xl:col-span-1">
+                    <div class="flex items-center">
+                        <i data-feather="shield" class="text-blue-400 w-8 h-8"></i>
+                        <span class="ml-2 text-xl font-bold text-white">OAuth Secure</span>
+                    </div>
+                    <p class="text-gray-300 text-base">
+                        Solução segura para integração com Mercado Livre via OAuth 2.0
+                    </p>
+                </div>
+                <div class="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+                    <div class="md:grid md:grid-cols-2 md:gap-8">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">
+                                Links Úteis
+                            </h3>
+                            <ul class="mt-4 space-y-4">
+                                <li>
+                                    <a href="#" class="text-base text-gray-400 hover:text-white">
+                                        Documentação
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-base text-gray-400 hover:text-white">
+                                        Exemplos
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-12 md:mt-0">
+                            <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">
+                                Suporte
+                            </h3>
+                            <ul class="mt-4 space-y-4">
+                                <li>
+                                    <a href="#" class="text-base text-gray-400 hover:text-white">
+                                        Contato
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-base text-gray-400 hover:text-white">
+                                        Status
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="md:grid md:grid-cols-2 md:gap-8">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">
+                                Legal
+                            </h3>
+                            <ul class="mt-4 space-y-4">
+                                <li>
+                                    <a href="#" class="text-base text-gray-400 hover:text-white">
+                                        Privacidade
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-base text-gray-400 hover:text-white">
+                                        Termos
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <p class="text-base text-gray-400 text-center">
+                    &copy; 2023 Mercado Livre OAuth Redirector. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
